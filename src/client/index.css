@@ -1,0 +1,72 @@
+@import 'tailwindcss';
+
+:root {
+  --fp-ink: #0f2933;
+  --fp-river: #1e6d7d;
+  --fp-river-light: #2d8a9c;
+  --fp-parchment: #f5ede0;
+  --fp-terracotta: #d94e28;
+  --fp-ochre: #dda13b;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background-color: #f5ede0;
+  color: #0f2933;
+  font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+@keyframes riverDrift {
+  0% {
+    transform: translateY(0px);
+  }
+  100% {
+    transform: translateY(28px);
+  }
+}
+
+@keyframes skiffBob {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(-1.5deg);
+  }
+  50% {
+    transform: translateY(-4px) rotate(1.5deg);
+  }
+}
+
+@keyframes ripplePulse {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 0.75;
+    transform: scale(1.04);
+  }
+}
+
+.animate-river-drift {
+  animation: riverDrift 2.6s linear infinite;
+}
+
+.animate-skiff-bob {
+  animation: skiffBob 3.2s ease-in-out infinite;
+}
+
+.animate-ripple-pulse {
+  animation: ripplePulse 2.8s ease-in-out infinite;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
