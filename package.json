@@ -13,7 +13,7 @@
     "login": "devvit login",
     "prettier": "prettier --write .",
     "test:types": "tsc --build",
-    "test:unit": "esbuild src/server/sim.test.ts --bundle --platform=node --format=esm --packages=external --outfile=.cache-sim.test.mjs && node --test .cache-sim.test.mjs && del .cache-sim.test.mjs"
+    "test:unit": "esbuild src/server/sim.test.ts --bundle --platform=node --format=esm --packages=external --outfile=.cache-sim.test.mjs && node --test .cache-sim.test.mjs && node -e \"require('node:fs').rmSync('.cache-sim.test.mjs', { force: true })\""
   },
   "engines": {
     "node": ">=24.0.0"
@@ -34,6 +34,7 @@
     "@types/react": "19.3.0",
     "@types/react-dom": "19.3.0",
     "@vitejs/plugin-react": "6.3.0",
+    "esbuild": "^0.28.2",
     "eslint": "10.14.0",
     "eslint-plugin-react-hooks": "7.1.1",
     "eslint-plugin-react-refresh": "0.5.7",
